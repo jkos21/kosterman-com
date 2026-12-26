@@ -1,0 +1,18 @@
+{
+  "name": "kosterman-com",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "description": "Root portfolio hub for interactive science, cryptography, and simulation apps at kosterman.com",
+  "homepage": "https://kosterman.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jkos21/kosterman-com.git"
+  },
+  "scripts": {
+    "start": "python3 scripts/dev-server.py",
+    "test": "node scripts/verify.mjs",
+    "verify": "node scripts/verify.mjs"
+  }
+}

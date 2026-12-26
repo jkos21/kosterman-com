@@ -1,0 +1,86 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: ${{ github.repository }}-deploy
+  cancel-in-progress: false
+
+env:
+  SITE_DIR: _site
+
+jobs:
+  deploy:
+    name: Verify & deploy
+    runs-on: ubuntu-latest
+    env:
+      AWS_DEPLOY_ROLE_ARN: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+      AWS_S3_BUCKET: ${{ secrets.AWS_S3_BUCKET }}
+      AWS_S3_PREFIX: ${{ secrets.AWS_S3_PREFIX }}
+      AWS_CLOUDFRONT_DISTRIBUTION_ID: ${{ secrets.AWS_CLOUDFRONT_DISTRIBUTION_ID }}
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+
+      - name: Run zero-dependency verification suite
+        run: npm test
+
+      - name: Notice when deploy secrets are not yet configured
+        if: ${{ env.AWS_DEPLOY_ROLE_ARN == '' || env.AWS_S3_BUCKET == '' || env.AWS_S3_PREFIX == '' || env.AWS_CLOUDFRONT_DISTRIBUTION_ID == '' }}
+        run: |
+          echo "::notice::Skipping deployment because one or more required secrets (AWS_DEPLOY_ROLE_ARN, AWS_S3_BUCKET, AWS_S3_PREFIX, AWS_CLOUDFRONT_DISTRIBUTION_ID) are not configured yet."
+
+      - name: Stage static runtime bundle
+        if: ${{ env.AWS_DEPLOY_ROLE_ARN != '' && env.AWS_S3_BUCKET != '' && env.AWS_S3_PREFIX != '' && env.AWS_CLOUDFRONT_DISTRIBUTION_ID != '' }}
+        run: |
+          set -euo pipefail
+          rm -rf "${SITE_DIR}"
+          mkdir -p "${SITE_DIR}"
+          cp index.html styles.css favicon.svg robots.txt "${SITE_DIR}/"
+
+      - name: Configure AWS credentials via GitHub OIDC
+        if: ${{ env.AWS_DEPLOY_ROLE_ARN != '' && env.AWS_S3_BUCKET != '' && env.AWS_S3_PREFIX != '' && env.AWS_CLOUDFRONT_DISTRIBUTION_ID != '' }}
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ secrets.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: us-east-1
+
+      - name: Upload static assets
+        if: ${{ env.AWS_DEPLOY_ROLE_ARN != '' && env.AWS_S3_BUCKET != '' && env.AWS_S3_PREFIX != '' && env.AWS_CLOUDFRONT_DISTRIBUTION_ID != '' }}
+        run: |
+          set -euo pipefail
+          PREFIX="${AWS_S3_PREFIX#/}"
+          PREFIX="${PREFIX%/}"
+          if [ -z "${PREFIX}" ]; then
+            echo "::error::AWS_S3_PREFIX must not be empty after trimming slashes."
+            exit 1
+          fi
+          DEST="s3://${AWS_S3_BUCKET}/${PREFIX}"
+
+          aws s3 sync "${SITE_DIR}/" "${DEST}/" \
+            --delete \
+            --exclude "index.html" \
+            --cache-control "public, max-age=3600"
+
+          aws s3 cp "${SITE_DIR}/index.html" "${DEST}/index.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public, max-age=0, must-revalidate"
+
+      - name: Invalidate CDN cache
+        if: ${{ env.AWS_DEPLOY_ROLE_ARN != '' && env.AWS_S3_BUCKET != '' && env.AWS_S3_PREFIX != '' && env.AWS_CLOUDFRONT_DISTRIBUTION_ID != '' }}
+        run: |
+          aws cloudfront create-invalidation \
+            --distribution-id "${AWS_CLOUDFRONT_DISTRIBUTION_ID}" \
+            --paths "/*"

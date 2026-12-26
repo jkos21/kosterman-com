@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>kosterman.com — Interactive Science, History &amp; Engineering Simulations</title>
+  <meta name="description" content="Hands-on browser simulations across evolutionary biology, ΛCDM cosmology, historical WWII cryptography, and 6-DOF aerodynamics—100% client-side, zero telemetry, open source.">
+  <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://kosterman.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kosterman.com">
+  <meta property="og:title" content="kosterman.com — Interactive Science, History &amp; Engineering Simulations">
+  <meta property="og:description" content="Hands-on browser simulations built to make complex science, machines, and mathematics tangible. 100% client-side, zero telemetry, open source.">
+  <meta property="og:url" content="https://kosterman.com/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="kosterman.com — Interactive Science, History &amp; Engineering Simulations">
+  <meta name="twitter:description" content="Hands-on browser simulations across evolutionary biology, cosmology, cryptography, and aerodynamics.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#simulations-heading">Skip to simulations</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-intro">
+        <p class="eyebrow">Interactive Science, History &amp; Engineering Lab</p>
+        <h1 class="site-title">kosterman.com</h1>
+        <p class="site-tagline">Hands-on browser simulations built to make complex science, machines, and mathematics tangible.</p>
+      </div>
+      <nav class="profile-nav" aria-label="Author profiles">
+        <span class="author-name">James Kosterman</span>
+        <a href="https://github.com/jkos21" rel="noopener noreferrer">GitHub (@jkos21)</a>
+        <a href="https://www.linkedin.com/in/james-kosterman" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <div class="section-bar">
+        <h2 id="simulations-heading" class="section-heading" tabindex="-1">Live Simulations</h2>
+        <label class="motion-toggle">
+          <input type="checkbox" id="pause-motion">
+          <span>Pause ambient motion</span>
+        </label>
+      </div>
+
+      <div class="project-grid">
+        <!-- 01: Clade Explorer -->
+        <article class="project-card" data-project="clade">
+          <div class="diagram-stage" aria-hidden="true">
+            <svg viewBox="0 0 360 202" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="cladeGlow" cx="50%" cy="50%" r="55%">
+                  <stop offset="0%" stop-color="#10b981" stop-opacity="0.20"/>
+                  <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="360" height="202" fill="url(#cladeGlow)"/>
+              <g stroke="rgba(148,163,184,0.14)" stroke-width="0.8">
+                <line x1="0" y1="50" x2="360" y2="50" stroke-dasharray="3 5"/>
+                <line x1="0" y1="101" x2="360" y2="101"/>
+                <line x1="0" y1="152" x2="360" y2="152" stroke-dasharray="3 5"/>
+                <ellipse cx="180" cy="101" rx="158" ry="82" fill="none" stroke-dasharray="4 6"/>
+              </g>
+              <g class="anim-drift" fill="#10b981" fill-opacity="0.11" stroke="#10b981" stroke-opacity="0.32" stroke-width="1">
+                <path d="M52,66 Q78,52 104,70 Q116,96 92,126 Q72,146 60,118 Z"/>
+                <path d="M214,56 Q256,42 292,66 Q308,98 278,128 Q242,144 226,112 Z"/>
+                <path d="M148,136 Q182,126 212,146 Q196,172 158,166 Z"/>
+              </g>
+              <g fill="none" stroke="#10b981" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M38,101 L98,101" stroke-width="2.4" stroke-opacity="0.90"/>
+                <path d="M98,101 C132,101 132,46 178,46 L316,46" stroke-width="1.9" stroke-opacity="0.62"/>
+                <path d="M98,101 C132,101 132,101 182,101 C212,101 218,76 256,76 L318,76" stroke-width="1.9" stroke-opacity="0.62"/>
+                <path d="M182,101 C214,101 218,126 258,126 L318,126" stroke-width="1.9" stroke-opacity="0.62"/>
+                <path d="M98,101 C132,101 132,158 178,158 L314,158" stroke-width="1.9" stroke-opacity="0.62"/>
+                <path d="M238,46 C262,46 266,28 296,28" stroke-width="1.3" stroke-opacity="0.48"/>
+                <path d="M238,158 C262,158 266,174 298,174" stroke-width="1.3" stroke-opacity="0.48"/>
+              </g>
+              <g fill="#10b981">
+                <circle cx="38" cy="101" r="4.5"/>
+                <circle cx="98" cy="101" r="3.5"/>
+                <circle cx="182" cy="101" r="3.2"/>
+                <circle class="anim-pulse" cx="316" cy="46" r="4"/>
+                <circle class="anim-pulse delay-1" cx="318" cy="76" r="4"/>
+                <circle class="anim-pulse delay-2" cx="318" cy="126" r="4"/>
+                <circle class="anim-pulse delay-3" cx="314" cy="158" r="4"/>
+                <circle cx="296" cy="28" r="2.8"/>
+                <circle cx="298" cy="174" r="2.8"/>
+              </g>
+              <text x="24" y="122" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#10b981">LUCA</text>
+            </svg>
+            <div class="diagram-hud">
+              <span class="diagram-hud-pill">4,200 Ma → 0 Ma · Tree of Life</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Clade Explorer</h3>
+            <p class="card-desc">Traverse 4.2 billion years of evolution from LUCA to living species, trace shared ancestors, and scrub deep-time continental drift.</p>
+            <ul role="list" class="tag-list">
+              <li>React 19 PWA</li>
+              <li>TypeScript</li>
+              <li>Offline-First</li>
+              <li>4,200 Ma Atlas</li>
+            </ul>
+            <footer class="card-actions">
+              <a class="btn-primary" href="https://clade.kosterman.com">Launch App<span class="visually-hidden"> — Clade Explorer</span><span aria-hidden="true"> ↗</span></a>
+              <a class="btn-secondary" href="https://github.com/jkos21/clade-explorer" rel="noopener noreferrer">GitHub<span class="visually-hidden"> source for Clade Explorer</span></a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- 02: Cosmos -->
+        <article class="project-card" data-project="cosmos">
+          <div class="diagram-stage" aria-hidden="true">
+            <svg viewBox="0 0 360 202" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="cosmosCore" cx="50%" cy="50%" r="48%">
+                  <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.34"/>
+                  <stop offset="48%" stop-color="#a78bfa" stop-opacity="0.15"/>
+                  <stop offset="100%" stop-color="#38bdf8" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="360" height="202" fill="url(#cosmosCore)"/>
+              <g stroke="#a78bfa" stroke-opacity="0.34" stroke-width="0.9">
+                <line x1="28" y1="32" x2="108" y2="62"/>
+                <line x1="108" y1="62" x2="180" y2="101"/>
+                <line x1="108" y1="62" x2="72" y2="148"/>
+                <line x1="72" y1="148" x2="180" y2="101"/>
+                <line x1="332" y1="40" x2="264" y2="70"/>
+                <line x1="264" y1="70" x2="180" y2="101"/>
+                <line x1="264" y1="70" x2="294" y2="162"/>
+                <line x1="294" y1="162" x2="180" y2="101"/>
+                <circle cx="28" cy="32" r="2.2" fill="#a78bfa"/>
+                <circle cx="108" cy="62" r="2.8" fill="#38bdf8"/>
+                <circle cx="72" cy="148" r="2.2" fill="#a78bfa"/>
+                <circle cx="332" cy="40" r="2.2" fill="#38bdf8"/>
+                <circle cx="264" cy="70" r="2.8" fill="#a78bfa"/>
+                <circle cx="294" cy="162" r="2.3" fill="#38bdf8"/>
+              </g>
+              <g transform="translate(180,101)" fill="none" stroke="#38bdf8">
+                <ellipse rx="84" ry="84" stroke-opacity="0.22" stroke-dasharray="3 5"/>
+                <ellipse rx="58" ry="58" stroke-opacity="0.34"/>
+                <ellipse rx="34" ry="34" stroke-opacity="0.50" stroke-dasharray="5 3"/>
+                <g class="anim-spin">
+                  <path d="M0,0 C12,-14 34,-12 42,6 C50,24 30,48 4,52" stroke-width="1.8" stroke-opacity="0.86"/>
+                  <path d="M0,0 C-12,14 -34,12 -42,-6 C-50,-24 -30,-48 -4,-52" stroke-width="1.8" stroke-opacity="0.86"/>
+                  <path d="M0,0 C14,12 20,30 8,40" stroke="#a78bfa" stroke-width="1.2" stroke-opacity="0.72"/>
+                  <path d="M0,0 C-14,-12 -20,-30 -8,-40" stroke="#a78bfa" stroke-width="1.2" stroke-opacity="0.72"/>
+                </g>
+                <g class="anim-spin-rev">
+                  <circle cx="58" cy="0" r="2.8" fill="#38bdf8"/>
+                  <circle cx="-34" cy="0" r="2.2" fill="#a78bfa"/>
+                </g>
+                <circle r="4.8" fill="#38bdf8"/>
+              </g>
+              <text x="16" y="24" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#38bdf8" fill-opacity="0.88">Mpc → AU</text>
+            </svg>
+            <div class="diagram-hud">
+              <span class="diagram-hud-pill">z = 1100 → 0 · 13.8 Gyr</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Cosmos</h3>
+            <p class="card-desc">Zoom seamlessly across 13.8 billion years of universe evolution—from primordial plasma and the Cosmic Web down to a forming planetary system.</p>
+            <ul role="list" class="tag-list">
+              <li>WebGL2</li>
+              <li>GLSL Shaders</li>
+              <li>Zero-Dep</li>
+              <li>ΛCDM Physics</li>
+            </ul>
+            <footer class="card-actions">
+              <a class="btn-primary" href="https://cosmos.kosterman.com">Launch App<span class="visually-hidden"> — Cosmos</span><span aria-hidden="true"> ↗</span></a>
+              <a class="btn-secondary" href="https://github.com/jkos21/cosmos" rel="noopener noreferrer">GitHub<span class="visually-hidden"> source for Cosmos</span></a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- 03: Virtual Enigma -->
+        <article class="project-card" data-project="enigma">
+          <div class="diagram-stage" aria-hidden="true">
+            <svg viewBox="0 0 360 202" aria-hidden="true" focusable="false">
+              <g fill="none" stroke="#f59e0b" stroke-linecap="round">
+                <path d="M168,92 C210,92 212,56 246,56 L278,56 C296,56 296,128 272,128 L234,128 C206,128 202,92 168,92" stroke-width="1.6" stroke-opacity="0.58" stroke-dasharray="4 3"/>
+                <path d="M112,92 L176,92 C202,92 206,62 238,62 L286,62" stroke-width="2.4" stroke-opacity="0.92"/>
+              </g>
+              <g stroke="#f59e0b" fill="none">
+                <circle cx="112" cy="92" r="66" stroke-width="1.4" stroke-opacity="0.38"/>
+                <circle cx="112" cy="92" r="46" stroke-width="1" stroke-opacity="0.28" stroke-dasharray="2 4"/>
+                <g class="anim-rotor">
+                  <line x1="165.0" y1="92.0" x2="174.0" y2="92.0" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="163.5" y1="104.7" x2="172.2" y2="106.8" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="158.9" y1="116.6" x2="166.9" y2="120.8" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="151.7" y1="127.1" x2="158.4" y2="133.1" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="142.1" y1="135.6" x2="147.2" y2="143.0" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="130.8" y1="141.6" x2="134.0" y2="150.0" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="118.4" y1="144.6" x2="119.5" y2="153.5" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="105.6" y1="144.6" x2="104.5" y2="153.5" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="93.2" y1="141.6" x2="90.0" y2="150.0" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="81.9" y1="135.6" x2="76.8" y2="143.0" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="72.3" y1="127.1" x2="65.6" y2="133.1" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="65.1" y1="116.6" x2="57.1" y2="120.8" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="60.5" y1="104.7" x2="51.8" y2="106.8" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="59.0" y1="92.0" x2="50.0" y2="92.0" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="60.5" y1="79.3" x2="51.8" y2="77.2" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="65.1" y1="67.4" x2="57.1" y2="63.2" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="72.3" y1="56.9" x2="65.6" y2="50.9" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="81.9" y1="48.4" x2="76.8" y2="41.0" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="93.2" y1="42.4" x2="90.0" y2="34.0" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="105.6" y1="39.4" x2="104.5" y2="30.5" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="118.4" y1="39.4" x2="119.5" y2="30.5" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="130.8" y1="42.4" x2="134.0" y2="34.0" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="142.1" y1="48.4" x2="147.2" y2="41.0" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="151.7" y1="56.9" x2="158.4" y2="50.9" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <line x1="158.9" y1="67.4" x2="166.9" y2="63.2" stroke-width="1.6" stroke-opacity="0.85"/>
+                  <line x1="163.5" y1="79.3" x2="172.2" y2="77.2" stroke-width="0.9" stroke-opacity="0.45"/>
+                  <circle cx="112" cy="92" r="24" stroke-width="1.8" stroke-opacity="0.85"/>
+                  <circle cx="112" cy="34" r="3.2" fill="#f59e0b"/>
+                </g>
+              </g>
+              <text x="112" y="97" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="16" font-weight="700" fill="#f59e0b">A</text>
+              <g transform="translate(286, 62)">
+                <circle class="anim-pulse" r="18" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.6"/>
+                <text x="0" y="5" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="700" fill="#f59e0b">N</text>
+              </g>
+              <g fill="#f59e0b" fill-opacity="0.25" stroke="#f59e0b" stroke-opacity="0.45">
+                <circle cx="248" cy="128" r="7"/>
+                <circle cx="272" cy="128" r="7"/>
+                <circle cx="296" cy="128" r="7"/>
+                <circle cx="260" cy="150" r="7"/>
+                <circle cx="284" cy="150" r="7"/>
+              </g>
+              <text x="234" y="34" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#f59e0b" fill-opacity="0.82">I · M3 · M4</text>
+            </svg>
+            <div class="diagram-hud">
+              <span class="diagram-hud-pill">Rotor I–VIII · I / M3 / M4</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Virtual Enigma</h3>
+            <p class="card-desc">Configure rotors, ring settings, and plugboard cables to encipher and decode messages on historically verified WWII Enigma I, M3, and M4 machines.</p>
+            <ul role="list" class="tag-list">
+              <li>Zero-Dep JS</li>
+              <li>Web Audio</li>
+              <li>WWII Cipher</li>
+              <li>Test-Vector Verified</li>
+            </ul>
+            <footer class="card-actions">
+              <a class="btn-primary" href="https://enigma.kosterman.com">Launch App<span class="visually-hidden"> — Virtual Enigma</span><span aria-hidden="true"> ↗</span></a>
+              <a class="btn-secondary" href="https://github.com/jkos21/virtual-enigma" rel="noopener noreferrer">GitHub<span class="visually-hidden"> source for Virtual Enigma</span></a>
+            </footer>
+          </div>
+        </article>
+
+        <!-- 04: Paper Airplane Studio -->
+        <article class="project-card" data-project="airplanes">
+          <div class="diagram-stage" aria-hidden="true">
+            <svg viewBox="0 0 360 202" aria-hidden="true" focusable="false">
+              <path d="M18,164 C96,158 140,126 184,102 C228,78 278,64 342,58" fill="none" stroke="#60a5fa" stroke-opacity="0.30" stroke-width="2" stroke-dasharray="5 5"/>
+              <path d="M18,164 C84,158 128,132 162,114" fill="none" stroke="#60a5fa" stroke-opacity="0.65" stroke-width="2.4"/>
+              <g stroke="rgba(148,163,184,0.14)" stroke-width="1" stroke-dasharray="4 6">
+                <line x1="22" y1="48" x2="338" y2="48"/>
+                <line x1="22" y1="154" x2="338" y2="154"/>
+              </g>
+              <g class="anim-float">
+                <polygon points="251.0,99.9 153.9,92.1 133.5,96.5" fill="#60a5fa" fill-opacity="0.18" stroke="#60a5fa" stroke-width="1.8" stroke-linejoin="round"/>
+                <polygon points="251.0,99.9 97.9,99.2 133.5,96.5" fill="#60a5fa" fill-opacity="0.10" stroke="#60a5fa" stroke-width="1.8" stroke-linejoin="round"/>
+                <polygon points="251.0,99.9 133.5,96.5 129.3,124.0" fill="#60a5fa" fill-opacity="0.28" stroke="#60a5fa" stroke-width="1.4" stroke-linejoin="round"/>
+                <line x1="251.0" y1="99.9" x2="133.5" y2="96.5" stroke="#60a5fa" stroke-width="1.1" stroke-dasharray="3 3" stroke-opacity="0.80"/>
+                <circle cx="190.7" cy="100.9" r="4.5" fill="#facc15" stroke="#090d16" stroke-width="1.4"/>
+                <polygon points="163.6,93.3 169.1,98.8 163.6,104.3 158.1,98.8" fill="#22d3ee" stroke="#090d16" stroke-width="1.1"/>
+              </g>
+              <text x="16" y="26" font-family="ui-monospace, Menlo, monospace" font-size="12" fill="#60a5fa">CG / NP · 6-DOF</text>
+            </svg>
+            <div class="diagram-hud">
+              <span class="diagram-hud-pill">CG / NP · 6-DOF Aero</span>
+            </div>
+          </div>
+          <div class="card-body">
+            <h3>Paper Airplane Studio</h3>
+            <p class="card-desc">Fold custom crease patterns in 2D, inspect 3D center-of-gravity and aerodynamic stability margins, and launch into a 6-DOF indoor flight arena.</p>
+            <ul role="list" class="tag-list">
+              <li>Three.js</li>
+              <li>6-DOF Aero</li>
+              <li>React 19</li>
+              <li>TypeScript</li>
+            </ul>
+            <footer class="card-actions">
+              <a class="btn-primary" href="https://airplanes.kosterman.com">Launch App<span class="visually-hidden"> — Paper Airplane Studio</span><span aria-hidden="true"> ↗</span></a>
+              <a class="btn-secondary" href="https://github.com/jkos21/paper-airplane-sim" rel="noopener noreferrer">GitHub<span class="visually-hidden"> source for Paper Airplane Studio</span></a>
+            </footer>
+          </div>
+        </article>
+      </div>
+
+      <!-- Full-Width Incubation Strip: Entangle (zero outbound or repo links) -->
+      <section class="incubation-section" aria-labelledby="incubation-heading">
+        <h2 id="incubation-heading" class="visually-hidden">In Incubation</h2>
+        <article class="project-card incubation-card" data-project="entangle">
+          <div class="diagram-stage" aria-hidden="true">
+            <svg viewBox="0 0 360 190" aria-hidden="true" focusable="false">
+              <defs>
+                <radialGradient id="entangleGlow" cx="50%" cy="50%" r="48%">
+                  <stop offset="0%" stop-color="#e879f9" stop-opacity="0.28"/>
+                  <stop offset="52%" stop-color="#818cf8" stop-opacity="0.14"/>
+                  <stop offset="100%" stop-color="#818cf8" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect width="360" height="190" fill="url(#entangleGlow)"/>
+              <g fill="none" stroke="#818cf8" stroke-opacity="0.46" stroke-width="1">
+                <path d="M-1.0,26.8L13.9,26.7L28.8,26.6L43.7,26.5L58.7,26.4L73.6,26.2L88.5,26.0L103.5,25.7L118.5,25.4L133.6,25.0L148.9,24.6L164.4,24.3L180.0,24.1L195.6,24.3L211.1,24.6L226.4,25.0L241.5,25.4L256.5,25.7L271.5,26.0L286.4,26.2L301.3,26.4L316.3,26.5L331.2,26.6L346.1,26.7L361.0,26.8"/>
+                <path d="M-1.1,54.0L13.8,54.0L28.7,53.9L43.6,53.8L58.4,53.7L73.2,53.6L88.1,53.4L102.9,53.1L117.6,52.7L132.5,52.0L147.7,51.1L163.5,50.2L180.0,49.7L196.5,50.2L212.3,51.1L227.5,52.0L242.4,52.7L257.1,53.1L271.9,53.4L286.8,53.6L301.6,53.7L316.4,53.8L331.3,53.9L346.2,54.0L361.1,54.0"/>
+                <path d="M-1.2,81.3L13.7,81.3L28.6,81.3L43.4,81.3L58.3,81.2L73.0,81.2L87.7,81.1L102.3,80.9L116.8,80.7L131.0,80.2L145.1,79.2L160.0,76.9L180.0,74.5L200.0,76.9L214.9,79.2L229.0,80.2L243.2,80.7L257.7,80.9L272.3,81.1L287.0,81.2L301.7,81.2L316.6,81.3L331.4,81.3L346.3,81.3L361.2,81.3"/>
+                <path d="M-1.2,108.7L13.7,108.7L28.6,108.7L43.4,108.7L58.3,108.8L73.0,108.8L87.7,108.9L102.3,109.1L116.8,109.3L131.0,109.8L145.1,110.8L160.0,113.1L180.0,115.5L200.0,113.1L214.9,110.8L229.0,109.8L243.2,109.3L257.7,109.1L272.3,108.9L287.0,108.8L301.7,108.8L316.6,108.7L331.4,108.7L346.3,108.7L361.2,108.7"/>
+                <path d="M-1.1,136.0L13.8,136.0L28.7,136.1L43.6,136.2L58.4,136.3L73.2,136.4L88.1,136.6L102.9,136.9L117.6,137.3L132.5,138.0L147.7,138.9L163.5,139.8L180.0,140.3L196.5,139.8L212.3,138.9L227.5,138.0L242.4,137.3L257.1,136.9L271.9,136.6L286.8,136.4L301.6,136.3L316.4,136.2L331.3,136.1L346.2,136.0L361.1,136.0"/>
+                <path d="M-1.0,163.2L13.9,163.3L28.8,163.4L43.7,163.5L58.7,163.6L73.6,163.8L88.5,164.0L103.5,164.3L118.5,164.6L133.6,165.0L148.9,165.4L164.4,165.7L180.0,165.9L195.6,165.7L211.1,165.4L226.4,165.0L241.5,164.6L256.5,164.3L271.5,164.0L286.4,163.8L301.3,163.6L316.3,163.5L331.2,163.4L346.1,163.3L361.0,163.2"/>
+                <path d="M29.0,-0.6L28.9,9.9L28.9,20.5L28.8,31.2L28.7,41.8L28.7,52.4L28.6,63.0L28.6,73.7L28.6,84.3L28.6,95.0L28.6,105.7L28.6,116.3L28.6,127.0L28.7,137.6L28.7,148.2L28.8,158.8L28.9,169.5L28.9,180.1L29.0,190.6"/>
+                <path d="M58.9,-0.9L58.8,9.7L58.7,20.3L58.6,30.9L58.5,41.6L58.4,52.2L58.3,62.9L58.3,73.6L58.2,84.3L58.2,95.0L58.2,105.7L58.3,116.4L58.3,127.1L58.4,137.8L58.5,148.4L58.6,159.1L58.7,169.7L58.8,180.3L58.9,190.9"/>
+                <path d="M88.9,-1.2L88.7,9.4L88.6,20.0L88.4,30.6L88.3,41.2L88.1,51.9L87.9,62.6L87.8,73.4L87.7,84.2L87.7,95.0L87.7,105.8L87.8,116.6L87.9,127.4L88.1,138.1L88.3,148.8L88.4,159.4L88.6,170.0L88.7,180.6L88.9,191.2"/>
+                <path d="M119.0,-1.6L118.8,8.9L118.6,19.4L118.4,29.9L118.0,40.5L117.7,51.2L117.3,61.9L117.0,72.8L116.7,83.9L116.6,95.0L116.7,106.1L117.0,117.2L117.3,128.1L117.7,138.8L118.0,149.5L118.4,160.1L118.6,170.6L118.8,181.1L119.0,191.6"/>
+                <path d="M149.4,-2.0L149.2,8.4L149.0,18.7L148.7,29.0L148.4,39.3L147.8,49.7L147.0,60.1L145.9,71.0L144.8,82.6L144.3,95.0L144.8,107.4L145.9,119.0L147.0,129.9L147.8,140.3L148.4,150.7L148.7,161.0L149.0,171.3L149.2,181.6L149.4,192.0"/>
+                <path d="M180.0,-2.2L180.0,8.1L180.0,18.3L180.0,28.5L180.0,38.5L180.0,48.3L180.0,57.8L180.0,67.3L180.0,78.0L180.0,95.0L180.0,112.0L180.0,122.7L180.0,132.2L180.0,141.7L180.0,151.5L180.0,161.5L180.0,171.7L180.0,181.9L180.0,192.2"/>
+                <path d="M210.6,-2.0L210.8,8.4L211.0,18.7L211.3,29.0L211.6,39.3L212.2,49.7L213.0,60.1L214.1,71.0L215.2,82.6L215.7,95.0L215.2,107.4L214.1,119.0L213.0,129.9L212.2,140.3L211.6,150.7L211.3,161.0L211.0,171.3L210.8,181.6L210.6,192.0"/>
+                <path d="M241.0,-1.6L241.2,8.9L241.4,19.4L241.6,29.9L242.0,40.5L242.3,51.2L242.7,61.9L243.0,72.8L243.3,83.9L243.4,95.0L243.3,106.1L243.0,117.2L242.7,128.1L242.3,138.8L242.0,149.5L241.6,160.1L241.4,170.6L241.2,181.1L241.0,191.6"/>
+                <path d="M271.1,-1.2L271.3,9.4L271.4,20.0L271.6,30.6L271.7,41.2L271.9,51.9L272.1,62.6L272.2,73.4L272.3,84.2L272.3,95.0L272.3,105.8L272.2,116.6L272.1,127.4L271.9,138.1L271.7,148.8L271.6,159.4L271.4,170.0L271.3,180.6L271.1,191.2"/>
+                <path d="M301.1,-0.9L301.2,9.7L301.3,20.3L301.4,30.9L301.5,41.6L301.6,52.2L301.7,62.9L301.7,73.6L301.8,84.3L301.8,95.0L301.8,105.7L301.7,116.4L301.7,127.1L301.6,137.8L301.5,148.4L301.4,159.1L301.3,169.7L301.2,180.3L301.1,190.9"/>
+                <path d="M331.0,-0.6L331.1,9.9L331.1,20.5L331.2,31.2L331.3,41.8L331.3,52.4L331.4,63.0L331.4,73.7L331.4,84.3L331.4,95.0L331.4,105.7L331.4,116.3L331.4,127.0L331.3,137.6L331.3,148.2L331.2,158.8L331.1,169.5L331.1,180.1L331.0,190.6"/>
+              </g>
+              <g transform="translate(180,95)">
+                <circle class="anim-wave" r="24" fill="none" stroke="#e879f9" stroke-width="1.3"/>
+                <circle class="anim-wave wave-delay" r="24" fill="none" stroke="#818cf8" stroke-width="1.1"/>
+                <circle r="20" fill="none" stroke="#e879f9" stroke-width="1.8" stroke-opacity="0.90"/>
+                <circle r="11" fill="#080c14" stroke="#818cf8" stroke-width="1.6"/>
+              </g>
+            </svg>
+            <div class="diagram-hud">
+              <span class="diagram-hud-pill">GR &amp; QFT · Spacetime &amp; Wavefunctions</span>
+            </div>
+          </div>
+          <div class="incubation-content">
+            <header class="incubation-header">
+              <h3>Entangle</h3>
+              <span class="incubation-badge"><span class="badge-dot" aria-hidden="true"></span>In Incubation</span>
+            </header>
+            <p class="card-desc">Manipulate relativistic spacetime lensing and quantum wave-packet interference in real-time GPU and Rust/WASM sandboxes paired with live mathematical derivations.</p>
+            <ul role="list" class="tag-list">
+              <li>Rust / WASM</li>
+              <li>GPU Raymarching</li>
+              <li>KaTeX</li>
+              <li>GR &amp; QFT</li>
+            </ul>
+          </div>
+        </article>
+      </section>
+
+      <!-- Zero-Telemetry & Open Source Ethos Strip -->
+      <section class="ethos-section" aria-labelledby="ethos-heading">
+        <h2 id="ethos-heading" class="visually-hidden">Engineering Principles</h2>
+        <ul role="list" class="ethos-list">
+          <li><span class="ethos-check" aria-hidden="true">✓</span>100% Client-Side</li>
+          <li><span class="ethos-check" aria-hidden="true">✓</span>Zero Telemetry or Cookies</li>
+          <li><span class="ethos-check" aria-hidden="true">✓</span>Strict Zero-API CSP</li>
+          <li><span class="ethos-check" aria-hidden="true">✓</span>Open Source (MIT)</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built by <strong>James Kosterman</strong> · Zero third-party scripts, fonts, or trackers.</p>
+      <nav aria-label="Footer profiles" class="footer-links">
+        <a href="https://github.com/jkos21" rel="noopener noreferrer">GitHub (@jkos21)</a>
+        <a href="https://www.linkedin.com/in/james-kosterman" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
