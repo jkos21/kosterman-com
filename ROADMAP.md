@@ -27,11 +27,11 @@
 
 ## Phase 2: Static Edge Hosting, CI/CD & Public Promotion
 
-- [ ] **2.1 Provision Static CDN Edge & Redirect**
+- [x] **2.1 Provision Static CDN Edge & Redirect**
   - Provision edge distribution (`kosterman.com` + `www.kosterman.com` → `https://kosterman.com` redirect), TLS certificate, DNS aliases, and keyless repo-scoped OIDC deploy credentials (stored exclusively in GitHub Actions secrets).
 
 - [x] **2.2 Add CI & Keyless OIDC Deployment**
   - Added `.github/workflows/ci.yml` (`test-and-syntax` + SHA256-pinned `gitleaks`), `.github/workflows/deploy.yml` (provider-neutral keyless OIDC deploy), `.github/dependabot.yml`, `LICENSE` (`MIT`), and `scripts/verify.mjs`.
 
-- [ ] **2.3 History Scrub, Public Readiness Gate & Visibility Flip**
+- [x] **2.3 History Scrub, Public Readiness Gate & Visibility Flip**
   - Scrub pre-launch git history, verify `gitleaks detect --source . -v` reports 0 leaks across all commits, deploy & verify `https://kosterman.com` + `https://www.kosterman.com`, flip repository to `PUBLIC`, and apply read-only branch/security protections.
