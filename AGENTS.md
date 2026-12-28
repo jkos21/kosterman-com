@@ -22,8 +22,7 @@ Commands:
 - Zero analytics, zero cookies, zero external fonts/scripts/stylesheets/images, zero `<script>` tags, zero inline event handlers, and zero inline `style="..."` attributes.
 
 ## 4. Portfolio Card Link Rules
-- Link both **Launch App** and **GitHub** source for the 4 live public Wave 1 projects (`clade-explorer`, `cosmos`, `virtual-enigma`, `paper-airplane-sim`).
-- Keep **Entangle** badged as *In Incubation* with **zero** outbound app or repository links until publicly launched.
+- Link both **Launch App** and **GitHub** source for all 5 live public portfolio projects (`clade-explorer`, `cosmos`, `virtual-enigma`, `paper-airplane-sim`, `entangle`).
 - Do **not** add a separate card for `retired-mobile-companion` (converged into the unified `clade-explorer` PWA).
 
 ## 5. Deployment & Public-Repo Disclosure Hygiene

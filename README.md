@@ -8,7 +8,7 @@ Root landing page and interactive showcase index for **[kosterman.com](https://k
 - **Cosmos** — [cosmos.kosterman.com](https://cosmos.kosterman.com) · [`jkos21/cosmos`](https://github.com/jkos21/cosmos)
 - **Virtual Enigma** — [enigma.kosterman.com](https://enigma.kosterman.com) · [`jkos21/virtual-enigma`](https://github.com/jkos21/virtual-enigma)
 - **Paper Airplane Studio** — [airplanes.kosterman.com](https://airplanes.kosterman.com) · [`jkos21/paper-airplane-sim`](https://github.com/jkos21/paper-airplane-sim)
-- **Entangle** *(In Incubation)* — Relativistic spacetime lensing & quantum wave-packet sandboxes in Rust/WASM and GPU shaders.
+- **Entangle** — [entangle.kosterman.com](https://entangle.kosterman.com) · [`jkos21/entangle`](https://github.com/jkos21/entangle)
 
 ## Local Development & Verification
 

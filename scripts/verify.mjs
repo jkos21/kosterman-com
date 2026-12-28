@@ -151,7 +151,7 @@ check('Semantic landmarks, heading hierarchy, skip link, and SVG accessibility',
   }
 });
 
-check('Portfolio links, Entangle incubation rule, and retired-mobile-companion omission', () => {
+check('Portfolio links, Entangle live showcase links, and retired-mobile-companion omission', () => {
   const requiredUrls = [
     'https://clade.kosterman.com',
     'https://github.com/jkos21/clade-explorer',
@@ -161,6 +161,8 @@ check('Portfolio links, Entangle incubation rule, and retired-mobile-companion o
     'https://github.com/jkos21/virtual-enigma',
     'https://airplanes.kosterman.com',
     'https://github.com/jkos21/paper-airplane-sim',
+    'https://entangle.kosterman.com',
+    'https://github.com/jkos21/entangle',
     'https://github.com/jkos21',
     'https://www.linkedin.com/in/james-kosterman',
   ];
@@ -188,11 +190,10 @@ check('Portfolio links, Entangle incubation rule, and retired-mobile-companion o
   }
 
   const entangleMatch = html.match(/<article[^>]*data-project="entangle"[\s\S]*?<\/article>/i);
-  assert.ok(entangleMatch, 'Missing Entangle incubation article');
-  assert.ok(/In Incubation/i.test(entangleMatch[0]), 'Entangle card must display In Incubation badge');
-  assert.ok(!/<a\b/i.test(entangleMatch[0]), 'Entangle incubation card must not contain anchor links');
-  assert.ok(!/entangle\.kosterman\.com/i.test(entangleMatch[0]), 'Entangle card must not reference unlaunched subdomain');
-  assert.ok(!/github\.com\/jkos21\/entangle/i.test(entangleMatch[0]), 'Entangle card must not reference private repo');
+  assert.ok(entangleMatch, 'Missing Entangle showcase article');
+  assert.ok(!/In Incubation/i.test(entangleMatch[0]), 'Entangle card must not display retired In Incubation badge');
+  assert.ok(entangleMatch[0].includes('href="https://entangle.kosterman.com"'), 'Entangle card missing Launch App link');
+  assert.ok(entangleMatch[0].includes('href="https://github.com/jkos21/entangle"'), 'Entangle card missing GitHub link');
 
   assert.ok(!/retired-mobile-companion/i.test(html), 'index.html must omit retired retired-mobile-companion as a separate card');
 });
