@@ -1,6 +1,6 @@
 # kosterman.com — Portfolio Hub
 
-Root landing page and interactive showcase index for **[kosterman.com](https://kosterman.com)** — built with zero runtime JavaScript, zero telemetry, zero external assets, and strict `default-src 'self'` CSP compliance.
+Root landing page and interactive showcase index for **[kosterman.com](https://kosterman.com)** — built with zero runtime JavaScript, zero cookies, zero third-party trackers, zero external assets, and strict `default-src 'self'` CSP compliance. See [`privacy.html`](https://kosterman.com/privacy.html) for the short-lived first-party edge logging disclosure.
 
 ## Live Portfolio (`*.kosterman.com`)
 

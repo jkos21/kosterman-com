@@ -624,6 +624,121 @@ body {
   color: var(--muted);
 }
 
+/* Privacy Notice Page */
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  font-family: var(--font-mono);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  text-decoration: none;
+  border-bottom: 1px solid var(--divider);
+  transition: color 150ms ease, border-color 150ms ease;
+}
+
+.back-link:hover {
+  color: var(--focus-ring);
+  border-color: var(--focus-ring);
+}
+
+.privacy-prose {
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.privacy-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: clamp(1.75rem, 3.2vw, 2.3rem);
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.privacy-title:focus {
+  outline: none;
+}
+
+.privacy-title:focus-visible {
+  outline: 2px solid var(--focus-ring);
+  outline-offset: 4px;
+  border-radius: 4px;
+}
+
+.privacy-lead {
+  margin: 0 0 4px;
+  font-size: 0.98rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.privacy-card {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.privacy-card h2 {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.privacy-card p,
+.privacy-card ul {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.privacy-card ul {
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.privacy-card strong {
+  color: var(--text);
+}
+
+.privacy-card code,
+.privacy-lead code {
+  padding: 1px 6px;
+  border-radius: 5px;
+  background-color: var(--tag-bg);
+  border: 1px solid var(--divider);
+  color: var(--text);
+  font-family: var(--font-mono);
+  font-size: 0.84em;
+}
+
+.privacy-card a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.privacy-card a:hover {
+  color: var(--focus-ring);
+  text-decoration-color: var(--focus-ring);
+}
+
 .site-footer p {
   margin: 0;
 }
@@ -667,7 +782,8 @@ body {
   .btn-secondary,
   .motion-toggle,
   .profile-nav a,
-  .footer-links a {
+  .footer-links a,
+  .back-link {
     min-block-size: 42px;
   }
 }

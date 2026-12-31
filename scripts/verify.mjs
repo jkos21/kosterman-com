@@ -70,6 +70,7 @@ function getAccessibleLinkText(innerHtml) {
 
 const REQUIRED_FILES = [
   'index.html',
+  'privacy.html',
   'styles.css',
   'favicon.svg',
   'robots.txt',
@@ -93,6 +94,7 @@ check('Required repository files exist', () => {
 });
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const privacyHtml = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8');
 const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
 
 check('HTML metadata, SEO, and dark-mode color-scheme declarations', () => {
@@ -165,6 +167,7 @@ check('Portfolio links, Entangle live showcase links, and retired-mobile-compani
     'https://github.com/jkos21/entangle',
     'https://github.com/jkos21',
     'https://www.linkedin.com/in/james-kosterman',
+    '/privacy.html',
   ];
   for (const url of requiredUrls) {
     assert.ok(html.includes(`href="${url}"`), `Missing required link: ${url}`);
@@ -196,6 +199,44 @@ check('Portfolio links, Entangle live showcase links, and retired-mobile-compani
   assert.ok(entangleMatch[0].includes('href="https://github.com/jkos21/entangle"'), 'Entangle card missing GitHub link');
 
   assert.ok(!/retired-mobile-companion/i.test(html), 'index.html must omit retired retired-mobile-companion as a separate card');
+});
+
+check('privacy.html zero-JS CSP compliance, semantics, and DB-IP attribution', () => {
+  assert.match(privacyHtml, /<html\s+lang="en">/i, 'Missing <html lang="en"> in privacy.html');
+  assert.match(privacyHtml, /<meta\s+name="color-scheme"\s+content="light dark">/i, 'Missing color-scheme meta in privacy.html');
+  assert.match(privacyHtml, /<link\s+rel="canonical"\s+href="https:\/\/kosterman\.com\/privacy\.html">/i, 'Missing canonical link in privacy.html');
+  assert.match(privacyHtml, /<link\s+rel="stylesheet"\s+href="\/styles\.css">/i, 'Missing styles.css link in privacy.html');
+
+  assert.ok(!/<script\b/i.test(privacyHtml), 'privacy.html must not contain <script> tags');
+  assert.ok(!/\son[a-z]+\s*=/i.test(privacyHtml), 'privacy.html must not contain inline event handlers');
+  assert.ok(!/\sstyle\s*=/i.test(privacyHtml), 'privacy.html must not contain inline style attributes');
+
+  const srcMatches = [...privacyHtml.matchAll(/\ssrc\s*=\s*["']([^"']+)["']/gi)];
+  for (const m of srcMatches) {
+    assert.ok(!/^https?:\/\//i.test(m[1]), `External src URL forbidden in privacy.html: ${m[1]}`);
+  }
+  const assetLinks = [...privacyHtml.matchAll(/<link\b[^>]*rel=["'](?:stylesheet|icon|preload|modulepreload)["'][^>]*>/gi)];
+  for (const m of assetLinks) {
+    const hrefMatch = m[0].match(/href=["']([^"']+)["']/i);
+    assert.ok(hrefMatch, `Asset link missing href in privacy.html: ${m[0]}`);
+    assert.ok(!/^https?:\/\//i.test(hrefMatch[1]), `External asset link forbidden in privacy.html: ${hrefMatch[1]}`);
+  }
+
+  const h1Count = (privacyHtml.match(/<h1\b/gi) || []).length;
+  assert.equal(h1Count, 1, `Expected exactly 1 <h1> in privacy.html, found ${h1Count}`);
+  assert.match(privacyHtml, /id="privacy-heading"[^>]*tabindex="-1"/i, 'Skip-link target #privacy-heading must have tabindex="-1"');
+
+  const headings = [...privacyHtml.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
+  assert.ok(headings.length >= 6, 'Expected structured h1/h2 heading outline in privacy.html');
+  for (let i = 1; i < headings.length; i++) {
+    assert.ok(
+      headings[i] <= headings[i - 1] + 1,
+      `Heading level skipped in privacy.html: h${headings[i - 1]} -> h${headings[i]}`
+    );
+  }
+
+  assert.ok(privacyHtml.includes('href="https://db-ip.com/"'), 'privacy.html missing DB-IP attribution link');
+  assert.ok(privacyHtml.includes('href="/"'), 'privacy.html missing link back to /');
 });
 
 check('CSS structure, dark mode tokens, motion pause toggle, and focus styles', () => {

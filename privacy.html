@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Privacy Notice — kosterman.com</title>
+  <meta name="description" content="Plain-language privacy notice for kosterman.com and its open-source browser simulations: zero cookies, zero third-party trackers, and short-lived first-party edge logs.">
+  <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://kosterman.com/privacy.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kosterman.com">
+  <meta property="og:title" content="Privacy Notice — kosterman.com">
+  <meta property="og:description" content="Zero cookies, zero third-party trackers, and short-lived first-party edge logs across kosterman.com and *.kosterman.com.">
+  <meta property="og:url" content="https://kosterman.com/privacy.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Privacy Notice — kosterman.com">
+  <meta name="twitter:description" content="Zero cookies, zero third-party trackers, and short-lived first-party edge logs across kosterman.com and *.kosterman.com.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#privacy-heading">Skip to privacy notice</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-intro">
+        <p class="eyebrow">kosterman.com · Open-Source Portfolio</p>
+        <a class="back-link" href="/">← Back to kosterman.com</a>
+      </div>
+      <nav class="profile-nav" aria-label="Author profiles">
+        <span class="author-name">James Kosterman</span>
+        <a href="https://github.com/jkos21" rel="noopener noreferrer">GitHub (@jkos21)</a>
+        <a href="https://www.linkedin.com/in/james-kosterman" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <article class="privacy-prose">
+        <h1 id="privacy-heading" class="privacy-title" tabindex="-1">Privacy Notice</h1>
+        <p class="privacy-lead">
+          These interactive simulations are designed to stay lightweight, private, and free of tracking banners.
+          This notice explains the minimal first-party operational logging used on <code>kosterman.com</code> and its public simulation subdomains.
+        </p>
+
+        <section class="privacy-card">
+          <h2>Zero Cookies, Trackers, or Consent Banners</h2>
+          <p>
+            No cookies, no persistent <code>localStorage</code> or <code>sessionStorage</code> tracking identifiers, no behavioral profiling, and no advertising or third-party analytics scripts run on <code>kosterman.com</code> or <code>*.kosterman.com</code>.
+            Fonts, icons, and assets are self-hosted directly from the site origin.
+          </p>
+          <p>
+            When an interactive app saves your preferences, bookmarks, presets, or discovery progress, that state stays strictly on your device inside your browser&apos;s local storage and is never sent back for tracking.
+          </p>
+        </section>
+
+        <section class="privacy-card">
+          <h2>Short-Lived First-Party Edge Logs &amp; Ephemeral Daily Salt</h2>
+          <p>
+            Static HTTPS CDN edge access logs record standard HTTP request metadata: timestamp, requested path, HTTP status code, bytes served, <code>User-Agent</code>, referrer hostname (with paths and query strings discarded in summaries), and client IP address. Cookie logging is disabled.
+          </p>
+          <ul>
+            <li>Raw edge access logs are automatically deleted within <strong>7 days</strong>.</li>
+            <li>During periodic aggregation, client IP addresses are hashed with a randomly generated daily salt to estimate approximate daily and 14-day unique visitor counts.</li>
+            <li>Each daily salt is permanently purged within <strong>48 hours</strong>, and raw IP addresses are not stored in summary reports.</li>
+          </ul>
+        </section>
+
+        <section class="privacy-card">
+          <h2>Anonymous Top-Level Feature Counters</h2>
+          <p>
+            The interactive simulations send at most one lightweight, cookieless <code>GET /_feature/&lt;mode&gt;</code> request per top-level mode or laboratory visited during a page load. Pings are deduplicated in memory and never log keypresses, cipher text, slider adjustments, search terms, or personal input.
+          </p>
+          <p>
+            The <code>kosterman.com</code> hub page itself executes <strong>zero JavaScript</strong> and sends no feature pings.
+          </p>
+        </section>
+
+        <section class="privacy-card">
+          <h2>Offline Region Summaries &amp; Anonymized Aggregates</h2>
+          <p>
+            Coarse country and region totals are resolved offline against a local database without calling external geolocation services. Only non-identifying aggregate counts (pageviews, top-level feature totals, coarse region counts, browser/device categories, and HTTP status summaries) are retained indefinitely to understand which simulations are used and to detect errors.
+          </p>
+          <p>
+            Aggregate region lookup includes <a href="https://db-ip.com/" rel="noopener noreferrer">IP Geolocation by DB-IP</a> (licensed under CC BY 4.0).
+          </p>
+        </section>
+
+        <section class="privacy-card">
+          <h2>Direct Public Open-Science APIs (Clade Explorer)</h2>
+          <p>
+            On <code>clade.kosterman.com</code>, searching or resolving live taxonomic records and deep-time paleogeography connects directly from your browser to allowlisted public open-science services (Open Tree of Life, Paleobiology Database, GBIF, iNaturalist, GPlates, Macrostrat, PhyloPic, and Wikipedia/Wikimedia Commons). Those external services receive standard HTTP request metadata under their own public policies.
+          </p>
+        </section>
+
+        <section class="privacy-card">
+          <h2>Open Source &amp; Questions</h2>
+          <p>
+            All public simulation source code is MIT-licensed and inspectable on <a href="https://github.com/jkos21" rel="noopener noreferrer">GitHub (@jkos21)</a>. If you have questions about how a simulation handles local storage or network requests, you can review its repository directly.
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built by <strong>James Kosterman</strong> · Zero cookies, third-party scripts, or trackers.</p>
+      <nav aria-label="Footer navigation" class="footer-links">
+        <a href="/">Simulations</a>
+        <a href="https://github.com/jkos21" rel="noopener noreferrer">GitHub (@jkos21)</a>
+        <a href="https://www.linkedin.com/in/james-kosterman" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
