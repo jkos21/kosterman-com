@@ -610,6 +610,53 @@ body {
   font-weight: 700;
 }
 
+/* Agentic Engineering & Verification Note */
+.methodology-section {
+  margin-top: 16px;
+}
+
+.methodology-card {
+  padding: 16px 20px;
+  border-radius: var(--radius-card);
+  border: 1px solid var(--divider);
+  background-color: var(--surface-elevated);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.methodology-heading {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.methodology-copy {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.methodology-copy strong {
+  color: var(--text);
+  font-weight: 600;
+}
+
+.methodology-copy code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background-color: var(--tag-bg);
+  border: 1px solid var(--divider);
+  color: var(--tag-text);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+}
+
 /* Footer */
 .site-footer {
   margin-top: 22px;
