@@ -12,8 +12,9 @@ Root landing page and interactive showcase index for **[kosterman.com](https://k
 
 ## Agentic Development & Verification Note
 
-This portfolio hub and the live simulations linked from it are built using **human-directed agentic software engineering**:
+This portfolio hub and the live simulations linked from it are built using **human-directed agentic software engineering** and deployed on an edge-first cloud architecture. See **[Architecture & Engineering Notes](https://kosterman.com/architecture.html)** for the full systems colophon.
 
+- **Cloud & Security Architecture:** Declarative Terraform IaC with encrypted remote state and CI drift checks, private CDN-fronted origins, keyless GitHub Actions OIDC deploys (zero static cloud keys), workload-tailored edge security headers (`CSP`, `HSTS`, `COOP`/`COEP`, `CAA`), and cookieless serverless edge-log rollups.
 - **Planner/Executor Orchestration:** Frontier planning models pair with fast execution agents under human product direction, interactive UX/visual review, and repository-level governance ([`AGENTS.md`](./AGENTS.md) and [`ROADMAP.md`](./ROADMAP.md)).
 - **Spec- & Contract-First Isolation:** Architectural invariants, accessibility rules, module boundaries, and strict Content Security Policy contracts are locked upfront so changes and parallel tracks can proceed safely inside isolated Git worktrees without cross-module drift.
 - **Automated Verification & Hygiene Gates:** Every change runs through deterministic local and CI checks—here, the zero-dependency `scripts/verify.mjs` suite validating required files, zero-JS/zero-external-asset CSP compliance, semantic HTML/accessibility contracts, portfolio links, CSS balance, and public-repo disclosure hygiene—alongside headless browser verification.

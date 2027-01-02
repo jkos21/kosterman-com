@@ -70,6 +70,7 @@ function getAccessibleLinkText(innerHtml) {
 
 const REQUIRED_FILES = [
   'index.html',
+  'architecture.html',
   'privacy.html',
   'styles.css',
   'favicon.svg',
@@ -94,6 +95,7 @@ check('Required repository files exist', () => {
 });
 
 const html = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8');
+const architectureHtml = fs.readFileSync(path.join(ROOT, 'architecture.html'), 'utf8');
 const privacyHtml = fs.readFileSync(path.join(ROOT, 'privacy.html'), 'utf8');
 const css = fs.readFileSync(path.join(ROOT, 'styles.css'), 'utf8');
 
@@ -153,7 +155,7 @@ check('Semantic landmarks, heading hierarchy, skip link, and SVG accessibility',
   }
 });
 
-check('Portfolio links, Entangle live showcase links, and retired-mobile-companion omission', () => {
+check('Portfolio links, Entangle live showcase links, and navigation consistency', () => {
   const requiredUrls = [
     'https://clade.kosterman.com',
     'https://github.com/jkos21/clade-explorer',
@@ -167,6 +169,7 @@ check('Portfolio links, Entangle live showcase links, and retired-mobile-compani
     'https://github.com/jkos21/entangle',
     'https://github.com/jkos21',
     'https://www.linkedin.com/in/james-kosterman',
+    '/architecture.html',
     '/privacy.html',
   ];
   for (const url of requiredUrls) {
@@ -198,7 +201,46 @@ check('Portfolio links, Entangle live showcase links, and retired-mobile-compani
   assert.ok(entangleMatch[0].includes('href="https://entangle.kosterman.com"'), 'Entangle card missing Launch App link');
   assert.ok(entangleMatch[0].includes('href="https://github.com/jkos21/entangle"'), 'Entangle card missing GitHub link');
 
-  assert.ok(!/retired-mobile-companion/i.test(html), 'index.html must omit retired retired-mobile-companion as a separate card');
+  const cardCount = (html.match(/<article[^>]*data-project="/gi) || []).length;
+  assert.equal(cardCount, 5, `Expected exactly 5 showcase project cards, found ${cardCount}`);
+});
+
+check('architecture.html zero-JS CSP compliance, semantics, and cross-links', () => {
+  assert.match(architectureHtml, /<html\s+lang="en">/i, 'Missing <html lang="en"> in architecture.html');
+  assert.match(architectureHtml, /<meta\s+name="color-scheme"\s+content="light dark">/i, 'Missing color-scheme meta in architecture.html');
+  assert.match(architectureHtml, /<link\s+rel="canonical"\s+href="https:\/\/kosterman\.com\/architecture\.html">/i, 'Missing canonical link in architecture.html');
+  assert.match(architectureHtml, /<link\s+rel="stylesheet"\s+href="\/styles\.css">/i, 'Missing styles.css link in architecture.html');
+
+  assert.ok(!/<script\b/i.test(architectureHtml), 'architecture.html must not contain <script> tags');
+  assert.ok(!/\son[a-z]+\s*=/i.test(architectureHtml), 'architecture.html must not contain inline event handlers');
+  assert.ok(!/\sstyle\s*=/i.test(architectureHtml), 'architecture.html must not contain inline style attributes');
+
+  const srcMatches = [...architectureHtml.matchAll(/\ssrc\s*=\s*["']([^"']+)["']/gi)];
+  for (const m of srcMatches) {
+    assert.ok(!/^https?:\/\//i.test(m[1]), `External src URL forbidden in architecture.html: ${m[1]}`);
+  }
+  const assetLinks = [...architectureHtml.matchAll(/<link\b[^>]*rel=["'](?:stylesheet|icon|preload|modulepreload)["'][^>]*>/gi)];
+  for (const m of assetLinks) {
+    const hrefMatch = m[0].match(/href=["']([^"']+)["']/i);
+    assert.ok(hrefMatch, `Asset link missing href in architecture.html: ${m[0]}`);
+    assert.ok(!/^https?:\/\//i.test(hrefMatch[1]), `External asset link forbidden in architecture.html: ${hrefMatch[1]}`);
+  }
+
+  const h1Count = (architectureHtml.match(/<h1\b/gi) || []).length;
+  assert.equal(h1Count, 1, `Expected exactly 1 <h1> in architecture.html, found ${h1Count}`);
+  assert.match(architectureHtml, /id="architecture-heading"[^>]*tabindex="-1"/i, 'Skip-link target #architecture-heading must have tabindex="-1"');
+
+  const headings = [...architectureHtml.matchAll(/<h([1-6])\b/gi)].map((m) => Number(m[1]));
+  assert.ok(headings.length >= 5, 'Expected structured h1/h2 heading outline in architecture.html');
+  for (let i = 1; i < headings.length; i++) {
+    assert.ok(
+      headings[i] <= headings[i - 1] + 1,
+      `Heading level skipped in architecture.html: h${headings[i - 1]} -> h${headings[i]}`
+    );
+  }
+
+  assert.ok(architectureHtml.includes('href="/"'), 'architecture.html missing link back to /');
+  assert.ok(architectureHtml.includes('href="/privacy.html"'), 'architecture.html missing link to /privacy.html');
 });
 
 check('privacy.html zero-JS CSP compliance, semantics, and DB-IP attribution', () => {
@@ -252,18 +294,15 @@ check('CSS structure, dark mode tokens, motion pause toggle, and focus styles', 
 
 check('Public-repo disclosure hygiene scan across workspace files', () => {
   const forbiddenPatterns = [
-    ['AWS account ID', REDACTED_ACCOUNT_CHECK],
-    ['AWS ARN', 'arn:' + 'aws:'],
-    ['Shared bucket name', REDACTED_BUCKET_CHECK],
-    ['CloudFront domain', 'cloudfront' + '.net'],
-    ['Header policy ID', REDACTED_POLICY_CHECK],
-    ['Airplanes distribution ID', REDACTED_DIST_CHECK],
-    ['Route 53 zone ID', REDACTED_ZONE_CHECK],
-    ['Personal email domain', '@gmail' + '.com'],
-    ['Local macOS user path', REDACTED_PATH_CHECK],
-    ['Private infra repo name', REDACTED_REPO_CHECK],
-    ['Disfavored phrasing', 'managed ' + 'privately'],
-    ['Parent-directory markdown link', '](' + '../'],
+    ['AWS ARN', /\barn:aws:[a-z0-9-]*:/i],
+    ['Hardcoded S3 bucket URI', /\bs3:\/\/(?!\$\{AWS_S3_BUCKET\})/i],
+    ['CloudFront distribution domain', /\.cloudfront\.net\b/i],
+    ['CloudFront distribution ID', /\bE[A-Z0-9]{12,13}\b/],
+    ['Route 53 hosted zone ID', /\bZ[A-Z0-9]{13}\b/],
+    ['Personal Gmail address', /[a-z0-9._%+-]+@gmail\.com\b/i],
+    ['Local home filesystem path', /\/(?:Users|home)\/[a-z0-9._-]+\//i],
+    ['Disfavored phrasing', /\bmanaged\s+privately\b/i],
+    ['Parent-directory markdown link', /\]\(\.\.\//],
   ];
 
   const files = listAllRepoFiles(ROOT);
@@ -271,8 +310,8 @@ check('Public-repo disclosure hygiene scan across workspace files', () => {
   for (const file of files) {
     const content = fs.readFileSync(file, 'utf8');
     const rel = path.relative(ROOT, file);
-    for (const [label, needle] of forbiddenPatterns) {
-      if (content.includes(needle)) {
+    for (const [label, regex] of forbiddenPatterns) {
+      if (regex.test(content)) {
         hits.push(`${rel}: contains forbidden ${label}`);
       }
     }

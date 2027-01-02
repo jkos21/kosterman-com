@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Architecture &amp; Engineering Notes — kosterman.com</title>
+  <meta name="description" content="How kosterman.com and its interactive browser simulations are architected: full-stack edge trade-offs, Terraform IaC, keyless OIDC, multi-API integration guards, and spec-driven agentic engineering.">
+  <meta name="theme-color" content="#090d16" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#f4f7fb" media="(prefers-color-scheme: light)">
+  <link rel="canonical" href="https://kosterman.com/architecture.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="kosterman.com">
+  <meta property="og:title" content="Architecture &amp; Engineering Notes — kosterman.com">
+  <meta property="og:description" content="Full-stack edge trade-offs, Terraform IaC, keyless OIDC delivery, multi-API integration guards, and spec-driven agentic engineering behind kosterman.com.">
+  <meta property="og:url" content="https://kosterman.com/architecture.html">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Architecture &amp; Engineering Notes — kosterman.com">
+  <meta name="twitter:description" content="Full-stack edge trade-offs, Terraform IaC, keyless OIDC delivery, multi-API integration guards, and spec-driven agentic engineering behind kosterman.com.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link visually-hidden" href="#architecture-heading">Skip to architecture notes</a>
+
+  <div class="page-shell">
+    <header class="site-header">
+      <div class="header-intro">
+        <p class="eyebrow">kosterman.com · Systems &amp; Engineering Colophon</p>
+        <a class="back-link" href="/">← Back to kosterman.com</a>
+      </div>
+      <nav class="profile-nav" aria-label="Author profiles">
+        <span class="author-name">James Kosterman</span>
+        <a href="https://github.com/jkos21" rel="noopener noreferrer">GitHub (@jkos21)</a>
+        <a href="https://www.linkedin.com/in/james-kosterman" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </header>
+
+    <main id="main-content" class="site-main">
+      <article class="privacy-prose">
+        <h1 id="architecture-heading" class="privacy-title" tabindex="-1">Architecture &amp; Engineering Notes</h1>
+        <p class="privacy-lead">
+          While the applications on <code>kosterman.com</code> are playful, hands-on explorations of science and history, the platform underneath is built as a practicing exercise in <strong>full-stack systems trade-offs, cloud security architecture, API integration design, and spec-driven agentic engineering</strong>.
+        </p>
+
+        <section class="privacy-card">
+          <h2>Deliberate Edge-First Systems Design</h2>
+          <p>
+            Years of building full-stack services make one trade-off clear: the most secure, resilient, and cost-predictable backend for a public interactive simulation is often <em>no public application server at all</em>.
+          </p>
+          <p>
+            Pushing numerical solvers, rendering, and state persistence into <code>Rust/WebAssembly</code>, <code>WebGL2</code> shaders, and offline-first <code>Service Workers</code> eliminates mutable server attack surface, database patching, and idle compute spend while serving globally from the CDN edge. Where backend cloud automation adds real value—such as operational telemetry, anomaly detection, and health alerting—it runs asynchronously on event-driven serverless infrastructure outside the user request path.
+          </p>
+        </section>
+
+        <section class="privacy-card">
+          <h2>Cloud Architecture, IaC &amp; Zero-Trust Delivery</h2>
+          <ul>
+            <li><strong>Declarative Infrastructure as Code:</strong> Cloud DNS, TLS, edge distributions, origin access controls, least-privilege IAM roles, cost budgets, and scheduled operational jobs are codified in <strong>Terraform</strong> using encrypted, lockfile-protected remote state and automated <strong>code ↔ state ↔ live cloud drift verification</strong> in CI.</li>
+            <li><strong>Zero-Key Federated CI/CD:</strong> Every public repository deploys independently on merges to <code>main</code> via <strong>keyless GitHub Actions OIDC</strong> federation into short-lived, repository-pinned AWS roles—zero long-lived cloud access keys exist on workstations or in CI secrets. Deployments apply two-tier caching (immutable content-hashed asset bundles paired with <code>must-revalidate</code> HTML/SW entry points and targeted CDN invalidations).</li>
+            <li><strong>Workload-Tailored Edge Security Profiles:</strong> Origins remain 100% private behind signed CDN Origin Access Control. Edge response-header policies enforce <code>HSTS</code> (<code>preload</code>), <code>CAA</code> certificate pinning, framing/MIME protections, and per-workload isolation: strict <code>default-src 'self'</code> Zero-API CSP for standalone simulators, an audited 14-host open-science CSP for <em>Clade Explorer</em>, and <code>COOP</code>/<code>COEP</code> cross-origin isolation for <em>Entangle</em>&apos;s Rust/WebAssembly engine.</li>
+            <li><strong>Privacy-Preserving Serverless Observability:</strong> Operational health, error rates, and coarse usage trends are aggregated out-of-band from short-lived CDN edge logs via an event-driven serverless rollup pipeline with ephemeral daily-salted visitor estimation, dead-letter/alarm guardrails, and zero browser cookies or third-party trackers (see the <a href="/privacy.html">Privacy Notice</a>).</li>
+          </ul>
+        </section>
+
+        <section class="privacy-card">
+          <h2>Software Design &amp; Multi-API Integrations</h2>
+          <ul>
+            <li><strong>Audited External Integrations (<em>Clade Explorer</em>):</strong> Reconciles live taxonomic, fossil, and paleogeographic data across <strong>9 public open-science APIs</strong> (Open Tree of Life, Paleobiology Database, GBIF, iNaturalist, GPlates, Macrostrat, PhyloPic, Wikipedia, and Wikimedia Commons) behind a single host-allowlisted gateway enforcing taxonomic match guards, open-license filtering, bounded stale-while-revalidate offline caching, and a user-inspectable provenance ledger.</li>
+            <li><strong>Pure Domain Kernels &amp; Zero-Copy FFI (<em>Entangle</em>, <em>Paper Airplane Studio</em>, <em>Cosmos</em>, <em>Virtual Enigma</em>):</strong> Core simulation math and state machines live in pure, UI-agnostic modules—spanning a Rust/WebAssembly physics kernel streaming directly into single-compile WebGL2 textures (<em>Entangle</em>), conserved-mass polygon slicing and 6-DOF body/world-frame dynamics (<em>Paper Airplane Studio</em>), flat ΛCDM cosmological integrators (<em>Cosmos</em>), and historically verified rotor permutation circuits (<em>Virtual Enigma</em>).</li>
+          </ul>
+        </section>
+
+        <section class="privacy-card">
+          <h2>Spec-Driven Agentic Engineering &amp; Verification Disclaimer</h2>
+          <p>
+            <strong>Architecture-led multi-agent workflow:</strong> Projects are built through human-directed orchestration pairing frontier planning models with fast execution agents. Reliability comes from classical software engineering discipline: locking repository invariants (<code>AGENTS.md</code> and <code>ROADMAP.md</code>), module ownership, FFI memory layouts, and shader/DOM contracts <em>before</em> dispatching parallel work across isolated Git worktrees.
+          </p>
+          <p>
+            <strong>Deterministic quality &amp; security gates:</strong> Every change is gated by automated static analysis and typechecking, domain invariant suites (Rust <code>cargo test</code>, Node/Vitest physics and historical cryptographic vector tests, GLSL structural linters, and CSP/accessibility verifiers), headless browser checks, and full-history <code>gitleaks</code> secret scans.
+          </p>
+          <p>
+            <strong>Domain expertise note:</strong> I am a software and cloud architect—not an expert in either mathematics or physics (nor evolutionary biology or historical cryptography)—and the formulas, numerical solvers, and algorithms shown or used across these projects have not been independently verified by domain experts. Treat these simulations and equations as interactive educational explorations rather than authoritative scientific or engineering references.
+          </p>
+        </section>
+      </article>
+    </main>
+
+    <footer class="site-footer">
+      <p>Built by <strong>James Kosterman</strong> · Zero cookies, third-party scripts, or trackers.</p>
+      <nav aria-label="Footer navigation" class="footer-links">
+        <a href="/">Simulations</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="https://github.com/jkos21" rel="noopener noreferrer">GitHub (@jkos21)</a>
+        <a href="https://www.linkedin.com/in/james-kosterman" rel="noopener noreferrer">LinkedIn</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

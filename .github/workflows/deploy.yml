@@ -48,7 +48,7 @@ jobs:
           set -euo pipefail
           rm -rf "${SITE_DIR}"
           mkdir -p "${SITE_DIR}"
-          cp index.html privacy.html styles.css favicon.svg robots.txt "${SITE_DIR}/"
+          cp index.html architecture.html privacy.html styles.css favicon.svg robots.txt "${SITE_DIR}/"
 
       - name: Configure AWS credentials via GitHub OIDC
         if: ${{ env.AWS_DEPLOY_ROLE_ARN != '' && env.AWS_S3_BUCKET != '' && env.AWS_S3_PREFIX != '' && env.AWS_CLOUDFRONT_DISTRIBUTION_ID != '' }}
@@ -72,10 +72,15 @@ jobs:
           aws s3 sync "${SITE_DIR}/" "${DEST}/" \
             --delete \
             --exclude "index.html" \
+            --exclude "architecture.html" \
             --exclude "privacy.html" \
             --cache-control "public, max-age=3600"
 
           aws s3 cp "${SITE_DIR}/index.html" "${DEST}/index.html" \
+            --content-type "text/html; charset=utf-8" \
+            --cache-control "public, max-age=0, must-revalidate"
+
+          aws s3 cp "${SITE_DIR}/architecture.html" "${DEST}/architecture.html" \
             --content-type "text/html; charset=utf-8" \
             --cache-control "public, max-age=0, must-revalidate"
 

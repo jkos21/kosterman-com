@@ -259,9 +259,22 @@ body {
   color: var(--muted);
 }
 
+.author-meta {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 1px;
+  margin-right: 4px;
+}
+
 .author-name {
   font-weight: 600;
   color: var(--text);
+}
+
+.author-role {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--muted);
 }
 
 .profile-nav a,
@@ -655,6 +668,19 @@ body {
   color: var(--tag-text);
   font-family: var(--font-mono);
   font-size: 0.78rem;
+}
+
+.methodology-copy a {
+  color: var(--text);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--border-strong);
+  transition: color 150ms ease, text-decoration-color 150ms ease;
+}
+
+.methodology-copy a:hover {
+  color: var(--focus-ring);
+  text-decoration-color: var(--focus-ring);
 }
 
 /* Footer */

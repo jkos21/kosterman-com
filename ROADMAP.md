@@ -18,7 +18,7 @@
     3. **Virtual Enigma** (`https://enigma.kosterman.com` · [`jkos21/virtual-enigma`](https://github.com/jkos21/virtual-enigma)) — Historically accurate WWII Enigma I, M3, and M4 cipher simulator.
     4. **Paper Airplane Studio** (`https://airplanes.kosterman.com` · [`jkos21/paper-airplane-sim`](https://github.com/jkos21/paper-airplane-sim)) — 3D origami crease editor & 6-DOF indoor aerodynamics simulator.
     5. **Entangle** (`https://entangle.kosterman.com` · [`jkos21/entangle`](https://github.com/jkos21/entangle)) — General Relativity & Quantum Mechanics Rust/WASM and WebGL2 physics laboratory.
-  - Omitted `retired-mobile-companion` as a separate card following its convergence into the unified `clade-explorer` PWA.
+  - Omitted the retired native Android companion app as a separate card following its convergence into the unified `clade-explorer` PWA.
 
 - [x] **1.3 Accessibility, SEO & CWV Baseline**
   - Semantic landmarks, skip link, sequential heading outline, disambiguated link labels, keyboard `:focus-visible` outlines, WCAG 2.2.2 motion pause toggle, `prefers-reduced-motion` opt-in, OpenGraph metadata, `robots.txt`, and `favicon.svg`.
